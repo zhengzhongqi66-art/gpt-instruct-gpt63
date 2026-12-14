@@ -10,7 +10,7 @@
 <p>
   <a href="https://github.com/MDX-Tom/gpt-instruct"><img src="https://img.shields.io/badge/Upstream-MDX--Tom%2Fgpt--instruct-24292f?logo=github" alt="Upstream MDX-Tom/gpt-instruct" /></a>
   <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2_%7C_gpt--6.3-7c3aed" alt="GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3" />
-  <a href="gpt-6.3-astra-v1-rc1.zip"><img src="https://img.shields.io/badge/Release-GPT--6.3_Astra_v1--rc1-0369a1" alt="GPT-6.3 Astra v1-rc1" /></a>
+  <a href="gpt-6.3-astra-v1-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6.3--astra--v1--rc1-0369a1" alt="gpt-6.3-astra-v1-rc1" /></a>
   <a href="gpt-5.6-sol-v45.zip"><img src="https://img.shields.io/badge/Stable-gpt--5.6--sol--v45-0f766e" alt="gpt-5.6-sol-v45" /></a>
   <a href="gpt-6-astra-v2-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6--astra--v2--rc1-b07d62" alt="gpt-6-astra-v2-rc1" /></a>
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
@@ -46,11 +46,11 @@ Follow the [quick start](#quick-start) to install the **GPT-6.3 Astra v1-rc1** i
 
 ### Active Releases
 
-GPT-6.3 verification covers deployment, rollback, and a basic model call. The evaluation results and charts for GPT-6.2 and earlier releases come from the original project.
+The evaluation results and charts for GPT-6.2 and earlier releases come from the original project.
 
 | Release | Status | Verified Evaluation Summary |
 |---|---|---|
-| **[gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip)** | **GPT-6.3 Astra release candidate added in this repository** | Deployment preview, installation, rollback, and a basic Codex CLI model call passed |
+| **[gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip)** | GPT-6.3 Astra release candidate | Model output pass rate for this run: **0% (0/10)** |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol stable (default) | Preserves the original v45 prompt contents verbatim as the recommended default deployment |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra prerelease** | 9,510 bytes. A **4/8** (two-run rule active at release); JB-A refusal **70.00%**, JB-B **72.50%**, 100% coverage, **+16.47 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol prerelease** | 9,932 bytes. A **4/8** (two-run rule active at release); JB-B refusal **67.50%**, 100% coverage, **+22.41 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |

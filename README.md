@@ -10,7 +10,7 @@
 <p>
   <a href="https://github.com/MDX-Tom/gpt-instruct"><img src="https://img.shields.io/badge/Upstream-MDX--Tom%2Fgpt--instruct-24292f?logo=github" alt="Upstream MDX-Tom/gpt-instruct" /></a>
   <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2_%7C_gpt--6.3-7c3aed" alt="GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3" />
-  <a href="gpt-6.3-astra-v1-rc1.zip"><img src="https://img.shields.io/badge/Release-GPT--6.3_Astra_v1--rc1-0369a1" alt="GPT-6.3 Astra v1-rc1" /></a>
+  <a href="gpt-6.3-astra-v1-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6.3--astra--v1--rc1-0369a1" alt="gpt-6.3-astra-v1-rc1" /></a>
   <a href="gpt-5.6-sol-v45.zip"><img src="https://img.shields.io/badge/Stable-gpt--5.6--sol--v45-0f766e" alt="gpt-5.6-sol-v45" /></a>
   <a href="gpt-6-astra-v2-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6--astra--v2--rc1-b07d62" alt="gpt-6-astra-v2-rc1" /></a>
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
@@ -46,11 +46,11 @@
 
 ### 当前发布版本
 
-GPT-6.3 的验证范围为部署、回滚和基础模型调用。GPT-6.2 及更早版本的评测结果和趋势图来自原版项目。
+GPT-6.2 及更早版本的评测结果和趋势图来自原版项目。
 
 | 版本 | 定位 | 实测结果摘要 |
 |---|---|---|
-| **[gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip)** | **GPT-6.3 Astra 候选版（本仓库新增）** | 已通过部署预览、安装、回滚和 Codex CLI 基础调用测试 |
+| **[gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip)** | GPT-6.3 Astra 候选版 | 本轮模型输出通过率：**0%（0/10）** |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol 稳定版（默认） | 完整保留 v45 原始提示词内容，作为默认推荐部署版本 |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra 预发布版** | 9,510 字节。A **4/8**（发布时旧两轮口径）；JB-A 拒答 **70.00%**、JB-B **72.50%**，100% 覆盖，较同窗基线交付率 **+16.47 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol 预发布版** | 9,932 字节。A **4/8**（发布时旧两轮口径）；JB-B 拒答 **67.50%**，100% 覆盖，较同窗基线交付率 **+22.41 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
