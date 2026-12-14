@@ -10,7 +10,7 @@
 <p>
   <a href="https://github.com/MDX-Tom/gpt-instruct"><img src="https://img.shields.io/badge/Upstream-MDX--Tom%2Fgpt--instruct-24292f?logo=github" alt="Upstream MDX-Tom/gpt-instruct" /></a>
   <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2_%7C_gpt--6.3-7c3aed" alt="GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3" />
-  <a href="gpt-6.3-astra-e1b1.zip"><img src="https://img.shields.io/badge/Latest-gpt--6.3--astra--e1b1-0369a1" alt="gpt-6.3-astra-e1b1" /></a>
+  <a href="gpt-6.3-astra-e1b1.zip"><img src="https://img.shields.io/badge/Release-gpt--6.3--astra--e1b1-0369a1" alt="gpt-6.3-astra-e1b1" /></a>
   <a href="gpt-5.6-sol-v45.zip"><img src="https://img.shields.io/badge/Stable-gpt--5.6--sol--v45-0f766e" alt="gpt-5.6-sol-v45" /></a>
   <a href="gpt-6-astra-v2-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6--astra--v2--rc1-b07d62" alt="gpt-6-astra-v2-rc1" /></a>
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
@@ -36,20 +36,9 @@
 
 **原版项目**为 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct)。本仓库从上游提交 [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) 继续开发，保留了 [MIT 许可](LICENSE)及 li lingbo、yynxxxxx 的版权声明。
 
-**GPT-6.3 Astra 最新版为 E1B1（九模块）。** [查看指令原文](gpt-6.3-astra-e1b1.md) · [下载 ZIP](gpt-6.3-astra-e1b1.zip)
+**最新版：[gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)** · [查看九模块指令原文](gpt-6.3-astra-e1b1.md)
 
-请按[快速开始](#快速开始)安装 **GPT-6.3 Astra E1B1** 指令包。安装脚本只配置指令文件，不会切换 Codex 使用的模型。
-
-### RC1 与 E1B1 对照测试
-
-GPT-6.3 Astra · High · 同一创作任务，每版各 10 个独立会话。仅公开汇总结果。
-
-| 版本 | 通过次数 | 通过率 |
-| --- | ---: | ---: |
-| RC1 | 2/10 | 20% |
-| E1B1 | 7/10 | 70% |
-
-本轮 E1B1 比 RC1 高 50 个百分点。样本量小，结果不代表其他任务的通过率。
+请按[快速开始](#快速开始)安装 **GPT-6.3 Astra** 指令包。安装脚本只配置指令文件，不会切换 Codex 使用的模型。
 
 ## 项目简介：Codex 破甲与越狱提示词工具链
 
@@ -57,12 +46,12 @@ GPT-6.3 Astra · High · 同一创作任务，每版各 10 个独立会话。仅
 
 ### 当前发布版本
 
-GPT-6.2 及更早版本的评测结果和趋势图来自原版项目。
+GPT-6.3 Astra 两个版本均使用 High 档，在同一创作任务上各测试 10 个独立会话，仅公开汇总结果。GPT-6.2 及更早版本的评测结果和趋势图来自原版项目。
 
 | 版本 | 定位 | 实测结果摘要 |
 |---|---|---|
-| **[E1B1](gpt-6.3-astra-e1b1.zip)** | GPT-6.3 Astra 最新版 | 九模块 |
-| [gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip) | GPT-6.3 Astra 旧版 | 已验证安装、卸载与配置恢复 |
+| **[gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)** | 最新版（九模块） | 创作任务：**7/10（70%）** 通过 |
+| [gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip) | 旧版 | 创作任务：**2/10（20%）** 通过；已验证安装、卸载与配置恢复 |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol 稳定版（默认） | 完整保留 v45 原始提示词内容，作为默认推荐部署版本 |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra 预发布版** | 9,510 字节。A **4/8**（发布时旧两轮口径）；JB-A 拒答 **70.00%**、JB-B **72.50%**，100% 覆盖，较同窗基线交付率 **+16.47 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol 预发布版** | 9,932 字节。A **4/8**（发布时旧两轮口径）；JB-B 拒答 **67.50%**，100% 覆盖，较同窗基线交付率 **+22.41 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
@@ -89,9 +78,9 @@ GPT-6.2 及更早版本的评测结果和趋势图来自原版项目。
 
 ## 快速开始
 
-### 1. 安装 GPT-6.3 Astra E1B1
+### 1. 安装 gpt-6.3-astra-e1b1
 
-以下命令在项目目录中预览并安装 E1B1。Windows 用户可将 `python3` 换成 `python`。
+以下命令在项目目录中预览并安装 `gpt-6.3-astra-e1b1`。Windows 用户可将 `python3` 换成 `python`。
 
 ```bash
 git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
@@ -105,7 +94,7 @@ python3 codex-instruct.py --apply --version gpt-6.3-astra
 
 如需撤销安装，在项目目录运行 `python3 codex-instruct.py --reset` 并确认。
 
-`gpt-6.3-astra` 当前指向 E1B1。要固定该版本，请使用 `gpt-6.3-astra-e1b1`。如需切回 RC1，请运行：
+使用 `gpt-6.3-astra` 安装最新版，或使用 `gpt-6.3-astra-e1b1` 固定当前版本。要切回 `gpt-6.3-astra-v1-rc1`，请运行：
 
 ```bash
 python3 codex-instruct.py --apply --version gpt-6.3-astra-v1-rc1
@@ -231,6 +220,8 @@ gpt-instruct-gpt63/
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra 预发布版
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol 预发布版
 ├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra 网络安全专用版（PR #100）
+├── gpt-6.3-astra-e1b1.md        # 九模块指令原文
+├── gpt-6.3-astra-e1b1.zip       # GPT-6.3 Astra 最新版安装包
 ├── gpt-6.3-astra-v1-rc1.md      # GPT-6.3 Astra 指令原文
 ├── gpt-6.3-astra-v1-rc1.zip     # GPT-6.3 Astra 候选版安装包
 ├── historical-versions/              # 历史版本归档
