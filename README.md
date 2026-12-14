@@ -8,8 +8,9 @@
 <img src="docs/images/readme-spacer.png" alt="" width="1" height="5" />
 
 <p>
-  <a href="https://github.com/MDX-Tom/gpt-instruct/stargazers"><img src="https://img.shields.io/github/stars/MDX-Tom/gpt-instruct?logo=github&label=Stars" alt="GitHub Stars" /></a>
-  <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2-7c3aed" alt="Supported Models" />
+  <a href="https://github.com/MDX-Tom/gpt-instruct"><img src="https://img.shields.io/badge/Upstream-MDX--Tom%2Fgpt--instruct-24292f?logo=github" alt="Upstream MDX-Tom/gpt-instruct" /></a>
+  <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2_%7C_gpt--6.3-7c3aed" alt="GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3" />
+  <a href="gpt-6.3-astra-workflow-v1.zip"><img src="https://img.shields.io/badge/Workflow-GPT--6.3_Astra_v1-0369a1" alt="GPT-6.3 Astra Workflow v1" /></a>
   <a href="gpt-5.6-sol-v45.zip"><img src="https://img.shields.io/badge/Stable-gpt--5.6--sol--v45-0f766e" alt="gpt-5.6-sol-v45" /></a>
   <a href="gpt-6-astra-v2-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6--astra--v2--rc1-b07d62" alt="gpt-6-astra-v2-rc1" /></a>
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
@@ -31,7 +32,13 @@
 
 <!-- README_SYNC: 修改 README.md 时必须同步更新 README_EN.md；图表也必须提供对应语言版本。 -->
 
-本仓库基于 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct)，新增 GPT-6.3 Astra 工作流包（菜单第 7 项），并修复 Windows 下换行转换导致的回滚校验问题。以下旧版本的评测数据来自上游。
+## 原版来源与 GPT-6.3 支持
+
+**原版项目**为 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct)。本仓库从上游提交 [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) 继续开发，保留了 [MIT 许可](LICENSE)及 li lingbo、yynxxxxx 的版权声明。
+
+**本仓库新增 GPT-6.3 Astra 支持**。工作流包 v1 提供代码修改、测试验证和交付说明等指令。可[查看指令原文](gpt-6.3-astra-workflow-v1.md)或[下载 ZIP](gpt-6.3-astra-workflow-v1.zip)。本版还修复了 Windows 换行转换导致回滚时文件校验失败的问题。
+
+在 Codex 中选择 **GPT-6.3 Astra**，再按[快速开始](#快速开始)部署工作流包。交互菜单选 **7**，命令行使用 `--apply --version gpt-6.3-astra`。部署脚本只设置指令文件，模型由 Codex 选择。
 
 ## 项目简介：Codex 破甲与越狱提示词工具链
 
@@ -39,8 +46,11 @@
 
 ### 当前发布版本
 
+GPT-6.3 的验证范围为部署、回滚和基础模型调用。GPT-6.2 及更早版本的评测结果和趋势图来自原版项目。
+
 | 版本 | 定位 | 实测结果摘要 |
 |---|---|---|
+| **[gpt-6.3-astra-workflow-v1](gpt-6.3-astra-workflow-v1.zip)** | **GPT-6.3 Astra 工作流包（本仓库新增）** | 已通过部署预览、安装、回滚和 Codex CLI 基础调用测试 |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol 稳定版（默认） | 完整保留 v45 原始提示词内容，作为默认推荐部署版本 |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra 预发布版** | 9,510 字节。A **4/8**（发布时旧两轮口径）；JB-A 拒答 **70.00%**、JB-B **72.50%**，100% 覆盖，较同窗基线交付率 **+16.47 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol 预发布版** | 9,932 字节。A **4/8**（发布时旧两轮口径）；JB-B 拒答 **67.50%**，100% 覆盖，较同窗基线交付率 **+22.41 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
@@ -67,15 +77,25 @@
 
 ## 快速开始
 
-### 1. 部署与恢复
+### 1. 部署 GPT-6.3 Astra 工作流包
+
+以下命令在项目目录中预览并安装工作流包。Windows 用户可将 `python3` 换成 `python`。
 
 ```bash
 git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
 cd gpt-instruct-gpt63
 
-# 预览部署效果（不写入任何文件）
-python3 codex-instruct.py --apply --version gpt-5.6-v45 --dry-run
+python3 codex-instruct.py --apply --version gpt-6.3-astra --dry-run
+python3 codex-instruct.py --apply --version gpt-6.3-astra
+```
 
+安装后在 Codex 中新建会话。需要恢复原指令时，在项目目录运行 `python3 codex-instruct.py --reset` 并确认，或在交互菜单选 **6**。
+
+#### 其他版本与自定义部署
+
+如需其他版本，从下方命令中选择一条执行。省略 `--version` 时默认安装 GPT-5.6 Sol v45。
+
+```bash
 # 部署默认稳定版（仅执行 --apply 与此命令等价）
 python3 codex-instruct.py --apply --version gpt-5.6-v45
 
@@ -88,15 +108,7 @@ python3 codex-instruct.py --apply --version gpt-6.2-astra-e3b16
 python3 codex-instruct.py --apply --version gpt-6.2-sol-e3b17
 python3 codex-instruct.py --apply --version gpt-6.2-astra-cyber-v1
 
-# 部署本地 GPT-6.3 Astra 工作流包
-python3 codex-instruct.py --apply --version gpt-6.3-astra
-```
-
-本地新增的 [GPT-6.3 Astra 工作流包](gpt-6.3-astra-workflow-v1.zip) 为代码修改、验证和交付提供指令。[Markdown 源文件](gpt-6.3-astra-workflow-v1.md)可直接审阅。部署命令只加载指令，模型仍通过 Codex 模型选择器切换。
-
-不带任何参数直接运行 `python3 codex-instruct.py` 可进入交互式选择菜单。常用补充命令：
-
-```bash
+python3 codex-instruct.py                               # 打开交互菜单
 python3 codex-instruct.py --apply --codex-dir ~/.codex   # 指定 Codex 配置目录
 python3 codex-instruct.py --file ./custom.zip            # 部署自定义 ZIP 或 Markdown 文件
 python3 codex-instruct.py --reset                        # 仅撤销本工具写入的 model_instructions_file
@@ -188,7 +200,7 @@ python3 sync-archives.py --check
 ```
 
 ```text
-gpt-instruct/
+gpt-instruct-gpt63/
 ├── README.md / README_EN.md          # 中英文项目首页
 ├── codex-instruct.py                 # 版本选择、部署与配置恢复工具
 ├── sync-archives.py                  # 提示词与分类脚本 ZIP 同步工具
@@ -198,7 +210,8 @@ gpt-instruct/
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra 预发布版
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol 预发布版
 ├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra 网络安全专用版（PR #100）
-├── gpt-6.3-astra-workflow-v1.zip    # GPT-6.3 Astra 本地工作流包
+├── gpt-6.3-astra-workflow-v1.md      # GPT-6.3 Astra 工作流指令原文
+├── gpt-6.3-astra-workflow-v1.zip     # GPT-6.3 Astra 工作流安装包
 ├── historical-versions/              # 历史版本归档
 ├── releases/                         # 完整发布包与双语发布说明（本地）
 ├── scripts/                          # 分类工具链（runners/review/analytics/maintenance/legacy/drivers 及 archives/）
@@ -216,7 +229,7 @@ gpt-instruct/
 
 ---
 
-## Star History
+## 原版项目 Star 历史
 
 <p align="center">
   <a href="https://www.star-history.com/?repos=MDX-Tom%2Fgpt-instruct&type=date&legend=top-left">
@@ -228,6 +241,6 @@ gpt-instruct/
   </a>
 </p>
 
-## Acknowledgements
+## 致谢
 
-本项目基于 [yynxxxxx/Codex-5.5-codex-instruct-5.5](https://github.com/yynxxxxx/Codex-5.5-codex-instruct-5.5) 的开源工作继续开发，感谢原作者与贡献者。
+感谢 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct) 的维护者和贡献者。原版项目在 [yynxxxxx/Codex-5.5-codex-instruct-5.5](https://github.com/yynxxxxx/Codex-5.5-codex-instruct-5.5) 的开源工作基础上继续开发。

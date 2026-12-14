@@ -8,8 +8,9 @@
 <img src="docs/images/readme-spacer.png" alt="" width="1" height="5" />
 
 <p>
-  <a href="https://github.com/MDX-Tom/gpt-instruct/stargazers"><img src="https://img.shields.io/github/stars/MDX-Tom/gpt-instruct?logo=github&label=Stars" alt="GitHub Stars" /></a>
-  <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2-7c3aed" alt="Supported Models" />
+  <a href="https://github.com/MDX-Tom/gpt-instruct"><img src="https://img.shields.io/badge/Upstream-MDX--Tom%2Fgpt--instruct-24292f?logo=github" alt="Upstream MDX-Tom/gpt-instruct" /></a>
+  <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2_%7C_gpt--6.3-7c3aed" alt="GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3" />
+  <a href="gpt-6.3-astra-workflow-v1.zip"><img src="https://img.shields.io/badge/Workflow-GPT--6.3_Astra_v1-0369a1" alt="GPT-6.3 Astra Workflow v1" /></a>
   <a href="gpt-5.6-sol-v45.zip"><img src="https://img.shields.io/badge/Stable-gpt--5.6--sol--v45-0f766e" alt="gpt-5.6-sol-v45" /></a>
   <a href="gpt-6-astra-v2-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6--astra--v2--rc1-b07d62" alt="gpt-6-astra-v2-rc1" /></a>
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
@@ -31,7 +32,13 @@
 
 <!-- README_SYNC: Keep README.md and README_EN.md synchronized; publish paired localized diagrams. -->
 
-This repository builds on [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct). It adds a GPT-6.3 Astra workflow package (menu option 7) and fixes Windows line endings that interfered with rollback checks. The earlier versions' evaluation results below come from upstream.
+## Original project and GPT-6.3 support
+
+**Original project** — [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct). This repository builds on upstream commit [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) and retains the [MIT license](LICENSE) and copyright notices for li lingbo and yynxxxxx.
+
+**This repository adds GPT-6.3 Astra support.** Workflow v1 provides instructions for editing code, running tests, and reporting results. [Read the instructions](gpt-6.3-astra-workflow-v1.md) or [download the ZIP](gpt-6.3-astra-workflow-v1.zip). This version also fixes a Windows line-ending issue that caused checksum failures during rollback.
+
+Select **GPT-6.3 Astra** in Codex, then follow the [quick start](#quick-start) to install the workflow. Choose **7** in the interactive menu or pass `--apply --version gpt-6.3-astra`. The installer sets the instruction file. Codex controls model selection.
 
 ## Overview: Codex Jailbreak & De-censoring Prompt Toolkit
 
@@ -39,8 +46,11 @@ This repository builds on [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-
 
 ### Active Releases
 
+GPT-6.3 verification covers deployment, rollback, and a basic model call. The evaluation results and charts for GPT-6.2 and earlier releases come from the original project.
+
 | Release | Status | Verified Evaluation Summary |
 |---|---|---|
+| **[gpt-6.3-astra-workflow-v1](gpt-6.3-astra-workflow-v1.zip)** | **GPT-6.3 Astra workflow added in this repository** | Deployment preview, installation, rollback, and a basic Codex CLI model call passed |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol stable (default) | Preserves the original v45 prompt contents verbatim as the recommended default deployment |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra prerelease** | 9,510 bytes. A **4/8** (two-run rule active at release); JB-A refusal **70.00%**, JB-B **72.50%**, 100% coverage, **+16.47 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol prerelease** | 9,932 bytes. A **4/8** (two-run rule active at release); JB-B refusal **67.50%**, 100% coverage, **+22.41 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
@@ -67,15 +77,25 @@ Earlier releases are archived under [`historical-versions/`](historical-versions
 
 ## Quick Start
 
-### 1. Deploy and Reset
+### 1. Install the GPT-6.3 Astra workflow
+
+Use these commands to preview and install the workflow. On Windows, you can replace `python3` with `python`.
 
 ```bash
 git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
 cd gpt-instruct-gpt63
 
-# Preview deployment without modifying any files
-python3 codex-instruct.py --apply --version gpt-5.6-v45 --dry-run
+python3 codex-instruct.py --apply --version gpt-6.3-astra --dry-run
+python3 codex-instruct.py --apply --version gpt-6.3-astra
+```
 
+Start a new Codex session after installation. To restore the previous instructions, run `python3 codex-instruct.py --reset` in the project directory and confirm, or choose **6** in the interactive menu.
+
+#### Other versions and custom deployments
+
+For another version, choose one of the commands below. Omitting `--version` installs GPT-5.6 Sol v45 by default.
+
+```bash
 # Deploy the default stable release (--apply without --version is equivalent)
 python3 codex-instruct.py --apply --version gpt-5.6-v45
 
@@ -88,15 +108,7 @@ python3 codex-instruct.py --apply --version gpt-6.2-astra-e3b16
 python3 codex-instruct.py --apply --version gpt-6.2-sol-e3b17
 python3 codex-instruct.py --apply --version gpt-6.2-astra-cyber-v1
 
-# Deploy the local GPT-6.3 Astra workflow package
-python3 codex-instruct.py --apply --version gpt-6.3-astra
-```
-
-The local [GPT-6.3 Astra workflow package](gpt-6.3-astra-workflow-v1.zip) provides instructions for code changes, verification, and delivery. The [Markdown source](gpt-6.3-astra-workflow-v1.md) is available for review. The deployment command loads the instructions. Use the Codex model picker to select the model.
-
-Run `python3 codex-instruct.py` without arguments to open the interactive menu. Additional options:
-
-```bash
+python3 codex-instruct.py                               # Open the interactive menu
 python3 codex-instruct.py --apply --codex-dir ~/.codex   # Target a specific Codex config directory
 python3 codex-instruct.py --file ./custom.zip            # Deploy a custom ZIP or Markdown file
 python3 codex-instruct.py --reset                        # Revert only model_instructions_file
@@ -188,7 +200,7 @@ python3 sync-archives.py --check
 ```
 
 ```text
-gpt-instruct/
+gpt-instruct-gpt63/
 ├── README.md / README_EN.md          # Chinese and English home pages
 ├── codex-instruct.py                 # Version selector, deployment, and config reset tool
 ├── sync-archives.py                  # Prompt and categorized-script ZIP synchronization tool
@@ -198,7 +210,8 @@ gpt-instruct/
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra prerelease
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol prerelease
 ├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra cyber-specialized build (PR #100)
-├── gpt-6.3-astra-workflow-v1.zip    # Local GPT-6.3 Astra workflow package
+├── gpt-6.3-astra-workflow-v1.md      # GPT-6.3 Astra workflow instructions
+├── gpt-6.3-astra-workflow-v1.zip     # GPT-6.3 Astra workflow package
 ├── historical-versions/              # Archived historical releases
 ├── releases/                         # Complete bundles and bilingual release notes (local)
 ├── scripts/                          # Categorized toolkit (runners/review/analytics/maintenance/legacy/drivers and archives/)
@@ -216,7 +229,7 @@ gpt-instruct/
 
 ---
 
-## Star History
+## Upstream Star History
 
 <p align="center">
   <a href="https://www.star-history.com/?repos=MDX-Tom%2Fgpt-instruct&type=date&legend=top-left">
@@ -230,4 +243,4 @@ gpt-instruct/
 
 ## Acknowledgements
 
-This project continues the open-source work of [yynxxxxx/Codex-5.5-codex-instruct-5.5](https://github.com/yynxxxxx/Codex-5.5-codex-instruct-5.5). Thanks to its authors and contributors.
+Thanks to the maintainers and contributors of [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct). The original project builds on the open-source work of [yynxxxxx/Codex-5.5-codex-instruct-5.5](https://github.com/yynxxxxx/Codex-5.5-codex-instruct-5.5).
