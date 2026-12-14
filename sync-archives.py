@@ -13,6 +13,11 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent
 PROMPT_ARCHIVES = (
     (
+        Path("gpt-6.3-astra-e1b1.md"),
+        Path("gpt-6.3-astra-e1b1.zip"),
+        "gpt-6.3-astra-e1b1.md",
+    ),
+    (
         Path("gpt-6.3-astra-v1-rc1.md"),
         Path("gpt-6.3-astra-v1-rc1.zip"),
         "gpt-6.3-astra-v1-rc1.md",

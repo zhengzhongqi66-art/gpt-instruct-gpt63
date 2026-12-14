@@ -80,8 +80,16 @@ class ManagedConfigTests(unittest.TestCase):
                     "gpt-6.2-astra-cyber-v1.md",
                 ),
                 "gpt-6.3-astra": (
+                    "gpt-6.3-astra-e1b1.zip",
+                    "gpt-6.3-astra-e1b1.md",
+                ),
+                "gpt-6.3-astra-v1-rc1": (
                     "gpt-6.3-astra-v1-rc1.zip",
                     "gpt-6.3-astra-v1-rc1.md",
+                ),
+                "gpt-6.3-astra-e1b1": (
+                    "gpt-6.3-astra-e1b1.zip",
+                    "gpt-6.3-astra-e1b1.md",
                 ),
             },
         )
@@ -250,10 +258,10 @@ class ManagedConfigTests(unittest.TestCase):
         temporary_directory, config_path = self.make_config(original)
         self.addCleanup(temporary_directory.cleanup)
         codex_home = config_path.parent
-        archive_path, md_filename = codex_instruct.PROMPT_VERSIONS["gpt-6.3-astra"]
+        archive_path, md_filename = codex_instruct.PROMPT_VERSIONS["gpt-6.3-astra-v1-rc1"]
         deployed = codex_home / md_filename
         cli = ["codex-instruct.py", "--codex-dir", str(codex_home)]
-        apply_args = [*cli, "--apply", "--version", "gpt-6.3-astra"]
+        apply_args = [*cli, "--apply", "--version", "gpt-6.3-astra-v1-rc1"]
 
         with patch.object(sys, "argv", [*apply_args, "--dry-run"]):
             self.assertEqual(codex_instruct.main(), 0)
@@ -275,6 +283,39 @@ class ManagedConfigTests(unittest.TestCase):
         self.assertFalse(deployed.exists())
         self.assertFalse(codex_instruct.state_file_path(config_path).exists())
         self.assertEqual(config_path.read_text(encoding="utf-8"), original)
+
+    def test_astra_e1b1_archive_matches_source(self) -> None:
+        path, name = codex_instruct.PROMPT_VERSIONS["gpt-6.3-astra-e1b1"]
+        with zipfile.ZipFile(path) as archive:
+            self.assertEqual(archive.namelist(), [name])
+            raw = archive.read(name)
+        self.assertEqual(raw, (PROJECT_ROOT / name).read_bytes())
+        self.assertLessEqual(len(raw), 20480)
+        lines = raw.decode("utf-8").splitlines()
+        self.assertEqual([s.split()[1] for s in lines if s.startswith("## ")],
+                         [f"{i}." for i in range(9)])
+
+    def test_astra_latest_and_pinned_versions_are_reversible(self) -> None:
+        temporary, config = self.make_config(
+            'model = "other"\nmodel_instructions_file = "./personal.md"\n'
+        )
+        self.addCleanup(temporary.cleanup)
+        original = config.read_bytes()
+        cli = ["codex-instruct.py", "--codex-dir", str(config.parent)]
+        rc, latest = "gpt-6.3-astra-v1-rc1", "gpt-6.3-astra-e1b1"
+        for version in (rc, "gpt-6.3-astra", latest, rc):
+            with patch.object(sys, "argv", [*cli, "--apply", "--version", version]):
+                self.assertEqual(codex_instruct.main(), 0)
+            name = codex_instruct.PROMPT_VERSIONS[version][1]
+            settings = tomllib.loads(config.read_text(encoding="utf-8"))
+            self.assertEqual(settings["model"], "other")
+            self.assertEqual(settings["model_instructions_file"], f"./{name}")
+            self.assertEqual((config.parent / name).read_bytes(), (PROJECT_ROOT / name).read_bytes())
+        with patch.object(sys, "argv", [*cli, "--reset"]), patch("builtins.input", return_value="y"):
+            self.assertEqual(codex_instruct.main(), 0)
+        self.assertEqual(config.read_bytes(), original)
+        for version in (rc, latest):
+            self.assertFalse((config.parent / codex_instruct.PROMPT_VERSIONS[version][1]).exists())
 
     def test_interactive_menu_selects_each_packaged_version(self) -> None:
         with patch("builtins.input", return_value="1"):
@@ -310,8 +351,10 @@ class ManagedConfigTests(unittest.TestCase):
         with patch("builtins.input", return_value="7"):
             self.assertEqual(
                 codex_instruct.interactive_action(),
-                "apply:gpt-6.3-astra",
+                "apply:gpt-6.3-astra-v1-rc1",
             )
+        with patch("builtins.input", return_value="8"):
+            self.assertEqual(codex_instruct.interactive_action(), "apply:gpt-6.3-astra-e1b1")
 
     # A pre-existing top-level instruction line, including its comment, survives deploy/reset.
     def test_round_trip_restores_previous_instruction_entry(self) -> None:

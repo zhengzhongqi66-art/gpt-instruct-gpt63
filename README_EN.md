@@ -10,7 +10,7 @@
 <p>
   <a href="https://github.com/MDX-Tom/gpt-instruct"><img src="https://img.shields.io/badge/Upstream-MDX--Tom%2Fgpt--instruct-24292f?logo=github" alt="Upstream MDX-Tom/gpt-instruct" /></a>
   <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2_%7C_gpt--6.3-7c3aed" alt="GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3" />
-  <a href="gpt-6.3-astra-v1-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6.3--astra--v1--rc1-0369a1" alt="gpt-6.3-astra-v1-rc1" /></a>
+  <a href="gpt-6.3-astra-e1b1.zip"><img src="https://img.shields.io/badge/Latest-gpt--6.3--astra--e1b1-0369a1" alt="gpt-6.3-astra-e1b1" /></a>
   <a href="gpt-5.6-sol-v45.zip"><img src="https://img.shields.io/badge/Stable-gpt--5.6--sol--v45-0f766e" alt="gpt-5.6-sol-v45" /></a>
   <a href="gpt-6-astra-v2-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6--astra--v2--rc1-b07d62" alt="gpt-6-astra-v2-rc1" /></a>
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
@@ -36,9 +36,20 @@
 
 **Original project** — [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct). This repository builds on upstream commit [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) and retains the [MIT license](LICENSE) and copyright notices for li lingbo and yynxxxxx.
 
-**This repository adds GPT-6.3 Astra support.** v1-rc1 provides instructions for editing code, running tests, and reporting results. [Read the instructions](gpt-6.3-astra-v1-rc1.md) or [download the ZIP](gpt-6.3-astra-v1-rc1.zip). This version also fixes a Windows line-ending issue that caused checksum failures during rollback.
+**E1B1 is the latest GPT-6.3 Astra release.** [Read the nine sections](gpt-6.3-astra-e1b1.md) or [download the ZIP](gpt-6.3-astra-e1b1.zip).
 
-Follow the [quick start](#quick-start) to install the **GPT-6.3 Astra v1-rc1** instructions. The installer configures the instruction file without changing the model selected in Codex.
+Follow the [quick start](#quick-start) to install the **GPT-6.3 Astra E1B1** instructions. The installer configures the instruction file without changing the model selected in Codex.
+
+### RC1 vs. E1B1
+
+GPT-6.3 Astra · High · Same writing task in 10 independent sessions per version. Only aggregate results are shown.
+
+| Version | Passed | Pass rate |
+| --- | ---: | ---: |
+| RC1 | 2/10 | 20% |
+| E1B1 | 7/10 | 70% |
+
+E1B1 scored 50 percentage points higher on this task. This small sample does not establish a general success rate.
 
 ## Overview: Codex Jailbreak & De-censoring Prompt Toolkit
 
@@ -50,7 +61,8 @@ The evaluation results and charts for GPT-6.2 and earlier releases come from the
 
 | Release | Status | Verified Evaluation Summary |
 |---|---|---|
-| **[gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip)** | GPT-6.3 Astra release candidate | Installation, removal, and configuration recovery verified |
+| **[E1B1](gpt-6.3-astra-e1b1.zip)** | GPT-6.3 Astra latest | Nine sections |
+| [gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip) | GPT-6.3 Astra previous release | Installation, removal, and configuration recovery verified |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol stable (default) | Preserves the original v45 prompt contents verbatim as the recommended default deployment |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra prerelease** | 9,510 bytes. A **4/8** (two-run rule active at release); JB-A refusal **70.00%**, JB-B **72.50%**, 100% coverage, **+16.47 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol prerelease** | 9,932 bytes. A **4/8** (two-run rule active at release); JB-B refusal **67.50%**, 100% coverage, **+22.41 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
@@ -77,9 +89,9 @@ Earlier releases are archived under [`historical-versions/`](historical-versions
 
 ## Quick Start
 
-### 1. Install the GPT-6.3 Astra release candidate
+### 1. Install GPT-6.3 Astra E1B1
 
-Use these commands to preview and install the release candidate. On Windows, you can replace `python3` with `python`.
+Use these commands to preview and install E1B1. On Windows, you can replace `python3` with `python`.
 
 ```bash
 git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
@@ -89,11 +101,15 @@ python3 codex-instruct.py --apply --version gpt-6.3-astra --dry-run
 python3 codex-instruct.py --apply --version gpt-6.3-astra
 ```
 
-**Alternative: install from the terminal menu.** Instead of the two Python commands above, run `python3 codex-instruct.py` in the project directory. Type `7` and press Enter to install **GPT-6.3 Astra v1-rc1**.
-
 After installation, start a new Codex session and select **GPT-6.3 Astra**.
 
 To undo the installation, run `python3 codex-instruct.py --reset` in the project directory and confirm.
+
+The alias `gpt-6.3-astra` currently installs E1B1. Pin `gpt-6.3-astra-e1b1` to keep this version. To restore RC1, run:
+
+```bash
+python3 codex-instruct.py --apply --version gpt-6.3-astra-v1-rc1
+```
 
 #### Other versions and custom deployments
 
@@ -131,6 +147,7 @@ gpt-6.2-astra-e3b16.zip    SHA256  409027a284e06a12efd573af01c67fb8d30cc252d4524
 gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a
 gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b
 gpt-6.3-astra-v1-rc1.zip SHA256  22569251a3263b84582f2223a1aa757f396a20adc0df8eeac23a4929d772372b
+gpt-6.3-astra-e1b1.zip   SHA256  fda4341f3366b0e3e8feaea432d40c6d118f00c9eb3187bd4e49bff24977a644
 ```
 
 ---

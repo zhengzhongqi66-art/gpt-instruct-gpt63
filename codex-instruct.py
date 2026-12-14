@@ -52,11 +52,16 @@ PROMPT_VERSIONS: dict[str, tuple[Path, str]] = {
         PROJECT_ROOT / "gpt-6.2-astra-cyber-v1.zip",
         "gpt-6.2-astra-cyber-v1.md",
     ),
-    "gpt-6.3-astra": (
+    "gpt-6.3-astra-v1-rc1": (
         PROJECT_ROOT / "gpt-6.3-astra-v1-rc1.zip",
         "gpt-6.3-astra-v1-rc1.md",
     ),
+    "gpt-6.3-astra-e1b1": (
+        PROJECT_ROOT / "gpt-6.3-astra-e1b1.zip",
+        "gpt-6.3-astra-e1b1.md",
+    ),
 }
+PROMPT_VERSIONS["gpt-6.3-astra"] = PROMPT_VERSIONS["gpt-6.3-astra-e1b1"]
 DEFAULT_PROMPT_ARCHIVE, DEFAULT_PROMPT_MD_FILENAME = PROMPT_VERSIONS[
     DEFAULT_PROMPT_VERSION
 ]
@@ -133,7 +138,7 @@ def intro_text() -> str:
 {zh_title}
 
 gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6-astra-v2-rc1、gpt-6.1-sol-v1-rc2、gpt-6.2-astra-e3b16 与 gpt-6.2-sol-e3b17 是可选预发布版。
-gpt-6.3-astra 提供本地编写的指令包。
+gpt-6.3-astra 默认安装九模块版 E1B1。
 
 部署后会将所选 ZIP 内提示词复制到 CODEX_HOME，在 config.toml 中写入 model_instructions_file 项，并创建操作前快照。卸载时只恢复这一项，不会覆盖 CCSwitch 管理的 provider、模型或认证配置。自定义文件仍可通过 --file 显式部署。
 
@@ -141,7 +146,7 @@ gpt-6.3-astra 提供本地编写的指令包。
 {en_title}
 
 gpt-5.6-sol-v45 is the current {en_default}; gpt-6-astra-v2-rc1, gpt-6.1-sol-v1-rc2, gpt-6.2-astra-e3b16, and gpt-6.2-sol-e3b17 are optional prereleases.
-A locally authored release candidate is available for gpt-6.3-astra.
+The gpt-6.3-astra alias installs the nine-section E1B1 release.
 
 Deployment copies the selected ZIP prompt to CODEX_HOME, writes the model_instructions_file entry to config.toml, and creates a pre-operation snapshot. Uninstall restores only that entry and never replaces provider, model, or authentication settings managed by CCSwitch. A custom file can still be deployed explicitly with --file.
 """
@@ -158,7 +163,8 @@ def menu_text() -> str:
 4. gpt-6.2-astra-e3b16 → gpt-6.2-astra-e3b16 （prerelease）
 5. gpt-6.2-sol-e3b17 → gpt-6.2-sol-e3b17 （prerelease）
 6. 去除提示词并恢复原配置项 / Remove managed instructions
-7. gpt-6.3-astra → gpt-6.3-astra-v1-rc1 （本地候选版 / Local RC）
+7. gpt-6.3-astra-v1-rc1 （旧版 / Previous）
+8. gpt-6.3-astra → gpt-6.3-astra-e1b1 （九模块最新版 / Latest 6.3）
 q. 退出而不执行任何操作 / Quit without modification
 """
 
@@ -814,7 +820,7 @@ def interactive_action() -> str:
     print(menu_text())
     while True:
         try:
-            choice = input("请选择 / Select [1/2/3/4/5/6/7/q]: ").strip().lower()
+            choice = input("请选择 / Select [1/2/3/4/5/6/7/8/q]: ").strip().lower()
         except (EOFError, KeyboardInterrupt):
             print()
             return "quit"
@@ -825,12 +831,13 @@ def interactive_action() -> str:
             "4": "apply:gpt-6.2-astra-e3b16",
             "5": "apply:gpt-6.2-sol-e3b17",
             "6": "reset",
-            "7": "apply:gpt-6.3-astra",
+            "7": "apply:gpt-6.3-astra-v1-rc1",
+            "8": "apply:gpt-6.3-astra-e1b1",
             "q": "quit",
         }
         if choice in actions:
             return actions[choice]
-        print("[错误] 请输入 1、2、3、4、5、6、7 或 q / Enter 1, 2, 3, 4, 5, 6, 7, or q.")
+        print("[错误] 请输入 1 至 8 或 q / Enter 1 through 8, or q.")
 
 
 def inferred_md_filename(source: Path, requested_name: str | None) -> str:
