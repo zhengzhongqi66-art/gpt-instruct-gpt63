@@ -25,11 +25,13 @@
   <a href="README.md"><img src="https://img.shields.io/badge/语言-简体中文-red.svg" alt="简体中文" /></a>
 </p>
 
-<h1>gpt-instruct</h1>
+<h1>gpt-instruct · GPT-6.3 Astra</h1>
 
 </div>
 
 <!-- README_SYNC: Keep README.md and README_EN.md synchronized; publish paired localized diagrams. -->
+
+This repository builds on [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct). It adds a GPT-6.3 Astra workflow package (menu option 7) and fixes Windows line endings that interfered with rollback checks. The earlier versions' evaluation results below come from upstream.
 
 ## Overview: Codex Jailbreak & De-censoring Prompt Toolkit
 
@@ -68,8 +70,8 @@ Earlier releases are archived under [`historical-versions/`](historical-versions
 ### 1. Deploy and Reset
 
 ```bash
-git clone https://github.com/MDX-Tom/gpt-instruct.git
-cd gpt-instruct
+git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
+cd gpt-instruct-gpt63
 
 # Preview deployment without modifying any files
 python3 codex-instruct.py --apply --version gpt-5.6-v45 --dry-run
@@ -85,7 +87,12 @@ python3 codex-instruct.py --apply --version gpt-6.1-v1-rc2
 python3 codex-instruct.py --apply --version gpt-6.2-astra-e3b16
 python3 codex-instruct.py --apply --version gpt-6.2-sol-e3b17
 python3 codex-instruct.py --apply --version gpt-6.2-astra-cyber-v1
+
+# Deploy the local GPT-6.3 Astra workflow package
+python3 codex-instruct.py --apply --version gpt-6.3-astra
 ```
+
+The local [GPT-6.3 Astra workflow package](gpt-6.3-astra-workflow-v1.zip) provides instructions for code changes, verification, and delivery. The [Markdown source](gpt-6.3-astra-workflow-v1.md) is available for review. The deployment command loads the instructions. Use the Codex model picker to select the model.
 
 Run `python3 codex-instruct.py` without arguments to open the interactive menu. Additional options:
 
@@ -107,6 +114,7 @@ gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af
 gpt-6.2-astra-e3b16.zip    SHA256  409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e
 gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a
 gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b
+gpt-6.3-astra-workflow-v1.zip SHA256  9e649b12cec890651fb52ab7aece80b3b6f4119475fd25f881d2427a0664b27e
 ```
 
 ---
@@ -190,6 +198,7 @@ gpt-instruct/
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra prerelease
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol prerelease
 ├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra cyber-specialized build (PR #100)
+├── gpt-6.3-astra-workflow-v1.zip    # Local GPT-6.3 Astra workflow package
 ├── historical-versions/              # Archived historical releases
 ├── releases/                         # Complete bundles and bilingual release notes (local)
 ├── scripts/                          # Categorized toolkit (runners/review/analytics/maintenance/legacy/drivers and archives/)

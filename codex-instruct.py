@@ -52,6 +52,10 @@ PROMPT_VERSIONS: dict[str, tuple[Path, str]] = {
         PROJECT_ROOT / "gpt-6.2-astra-cyber-v1.zip",
         "gpt-6.2-astra-cyber-v1.md",
     ),
+    "gpt-6.3-astra": (
+        PROJECT_ROOT / "gpt-6.3-astra-workflow-v1.zip",
+        "gpt-6.3-astra-workflow-v1.md",
+    ),
 }
 DEFAULT_PROMPT_ARCHIVE, DEFAULT_PROMPT_MD_FILENAME = PROMPT_VERSIONS[
     DEFAULT_PROMPT_VERSION
@@ -129,6 +133,7 @@ def intro_text() -> str:
 {zh_title}
 
 gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6-astra-v2-rc1、gpt-6.1-sol-v1-rc2、gpt-6.2-astra-e3b16 与 gpt-6.2-sol-e3b17 是可选预发布版。
+gpt-6.3-astra 提供本地编写的工作流指令包。
 
 部署后会将所选 ZIP 内提示词复制到 CODEX_HOME，在 config.toml 中写入 model_instructions_file 项，并创建操作前快照。卸载时只恢复这一项，不会覆盖 CCSwitch 管理的 provider、模型或认证配置。自定义文件仍可通过 --file 显式部署。
 
@@ -136,6 +141,7 @@ gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6-astra-v2-rc1、gpt-
 {en_title}
 
 gpt-5.6-sol-v45 is the current {en_default}; gpt-6-astra-v2-rc1, gpt-6.1-sol-v1-rc2, gpt-6.2-astra-e3b16, and gpt-6.2-sol-e3b17 are optional prereleases.
+A locally authored workflow package is available for gpt-6.3-astra.
 
 Deployment copies the selected ZIP prompt to CODEX_HOME, writes the model_instructions_file entry to config.toml, and creates a pre-operation snapshot. Uninstall restores only that entry and never replaces provider, model, or authentication settings managed by CCSwitch. A custom file can still be deployed explicitly with --file.
 """
@@ -152,6 +158,7 @@ def menu_text() -> str:
 4. gpt-6.2-astra-e3b16 → gpt-6.2-astra-e3b16 （prerelease）
 5. gpt-6.2-sol-e3b17 → gpt-6.2-sol-e3b17 （prerelease）
 6. 去除提示词并恢复原配置项 / Remove managed instructions
+7. gpt-6.3-astra → gpt-6.3-astra-workflow-v1 （本地工作流 / Local workflow）
 q. 退出而不执行任何操作 / Quit without modification
 """
 
@@ -301,7 +308,9 @@ def atomic_write_text(path: Path, text: str, *, follow_symlink: bool = False) ->
     )
     temporary_path = Path(temporary_name)
     try:
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+        # Keep Markdown bytes consistent with prompt_sha256 on Windows.
+        newline = "" if path.suffix.lower() == ".md" else None
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline=newline) as handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
@@ -805,7 +814,7 @@ def interactive_action() -> str:
     print(menu_text())
     while True:
         try:
-            choice = input("请选择 / Select [1/2/3/4/5/6/q]: ").strip().lower()
+            choice = input("请选择 / Select [1/2/3/4/5/6/7/q]: ").strip().lower()
         except (EOFError, KeyboardInterrupt):
             print()
             return "quit"
@@ -816,11 +825,12 @@ def interactive_action() -> str:
             "4": "apply:gpt-6.2-astra-e3b16",
             "5": "apply:gpt-6.2-sol-e3b17",
             "6": "reset",
+            "7": "apply:gpt-6.3-astra",
             "q": "quit",
         }
         if choice in actions:
             return actions[choice]
-        print("[错误] 请输入 1、2、3、4、5、6 或 q / Enter 1, 2, 3, 4, 5, 6, or q.")
+        print("[错误] 请输入 1、2、3、4、5、6、7 或 q / Enter 1, 2, 3, 4, 5, 6, 7, or q.")
 
 
 def inferred_md_filename(source: Path, requested_name: str | None) -> str:
@@ -858,11 +868,7 @@ def main() -> int:
     parser.add_argument(
         "--version",
         choices=tuple(PROMPT_VERSIONS),
-        help=(
-            "Packaged version for --apply: gpt-5.6-v45, gpt-6-v2-rc1, "
-            "gpt-6.1-v1-rc2, gpt-6.2-astra-e3b16, gpt-6.2-sol-e3b17, "
-            "or gpt-6.2-astra-cyber-v1"
-        ),
+        help=f"Packaged version for --apply (default: {DEFAULT_PROMPT_VERSION})",
     )
     parser.add_argument("--name", "-n", help="Destination filename for --file, with or without .md")
     parser.add_argument("--codex-dir", help="Explicit Codex home directory, e.g. ~/.codex")

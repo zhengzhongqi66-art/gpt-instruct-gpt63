@@ -41,6 +41,7 @@ env:
 
 jobs:
   render-and-deploy:
+    if: github.repository == 'MDX-Tom/gpt-instruct'
     name: Build bilingual README site and deploy to Pages
     runs-on: ubuntu-latest
     timeout-minutes: 15

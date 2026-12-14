@@ -70,6 +70,10 @@ class ManagedConfigTests(unittest.TestCase):
                     "gpt-6.2-astra-cyber-v1.zip",
                     "gpt-6.2-astra-cyber-v1.md",
                 ),
+                "gpt-6.3-astra": (
+                    "gpt-6.3-astra-workflow-v1.zip",
+                    "gpt-6.3-astra-workflow-v1.md",
+                ),
             },
         )
         self.assertIn("gpt-6-astra-v2-rc1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
@@ -78,6 +82,9 @@ class ManagedConfigTests(unittest.TestCase):
         self.assertIn("gpt-6.2-sol-e3b17.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertIn(
             "gpt-6.2-astra-cyber-v1.md", codex_instruct.MANAGED_PROMPT_FILENAMES
+        )
+        self.assertIn(
+            "gpt-6.3-astra-workflow-v1.md", codex_instruct.MANAGED_PROMPT_FILENAMES
         )
         self.assertEqual(
             codex_instruct.LEGACY_MANAGED_PROMPT_FILENAMES,
@@ -226,6 +233,40 @@ class ManagedConfigTests(unittest.TestCase):
             config_path.read_text(encoding="utf-8"),
         )
 
+    def test_gpt63_cli_previews_deploys_and_resets_workflow(self) -> None:
+        original = (
+            'model = "gpt-6.3-astra"\n'
+            'model_instructions_file = "./personal-instructions.md"\n'
+        )
+        temporary_directory, config_path = self.make_config(original)
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = config_path.parent
+        archive_path, md_filename = codex_instruct.PROMPT_VERSIONS["gpt-6.3-astra"]
+        deployed = codex_home / md_filename
+        cli = ["codex-instruct.py", "--codex-dir", str(codex_home)]
+        apply_args = [*cli, "--apply", "--version", "gpt-6.3-astra"]
+
+        with patch.object(sys, "argv", [*apply_args, "--dry-run"]):
+            self.assertEqual(codex_instruct.main(), 0)
+        self.assertEqual(list(codex_home.iterdir()), [config_path])
+        self.assertEqual(config_path.read_text(encoding="utf-8"), original)
+
+        with patch.object(sys, "argv", apply_args):
+            self.assertEqual(codex_instruct.main(), 0)
+        config = tomllib.loads(config_path.read_text(encoding="utf-8"))
+        self.assertEqual(config["model"], "gpt-6.3-astra")
+        self.assertEqual(config["model_instructions_file"], f"./{md_filename}")
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [md_filename])
+            self.assertEqual(deployed.read_bytes(), archive.read(md_filename))
+
+        with patch.object(sys, "argv", [*cli, "--reset"]):
+            with patch("builtins.input", return_value="y"):
+                self.assertEqual(codex_instruct.main(), 0)
+        self.assertFalse(deployed.exists())
+        self.assertFalse(codex_instruct.state_file_path(config_path).exists())
+        self.assertEqual(config_path.read_text(encoding="utf-8"), original)
+
     def test_interactive_menu_selects_each_packaged_version(self) -> None:
         with patch("builtins.input", return_value="1"):
             self.assertEqual(
@@ -256,6 +297,11 @@ class ManagedConfigTests(unittest.TestCase):
             self.assertEqual(
                 codex_instruct.interactive_action(),
                 "reset",
+            )
+        with patch("builtins.input", return_value="7"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.3-astra",
             )
 
     # A pre-existing top-level instruction line, including its comment, survives deploy/reset.

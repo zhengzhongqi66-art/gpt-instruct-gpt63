@@ -25,11 +25,13 @@
   <a href="README.md"><img src="https://img.shields.io/badge/语言-简体中文-red.svg" alt="简体中文" /></a>
 </p>
 
-<h1>gpt-instruct</h1>
+<h1>gpt-instruct · GPT-6.3 Astra</h1>
 
 </div>
 
 <!-- README_SYNC: 修改 README.md 时必须同步更新 README_EN.md；图表也必须提供对应语言版本。 -->
+
+本仓库基于 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct)，新增 GPT-6.3 Astra 工作流包（菜单第 7 项），并修复 Windows 下换行转换导致的回滚校验问题。以下旧版本的评测数据来自上游。
 
 ## 项目简介：Codex 破甲与越狱提示词工具链
 
@@ -68,8 +70,8 @@
 ### 1. 部署与恢复
 
 ```bash
-git clone https://github.com/MDX-Tom/gpt-instruct.git
-cd gpt-instruct
+git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
+cd gpt-instruct-gpt63
 
 # 预览部署效果（不写入任何文件）
 python3 codex-instruct.py --apply --version gpt-5.6-v45 --dry-run
@@ -85,7 +87,12 @@ python3 codex-instruct.py --apply --version gpt-6.1-v1-rc2
 python3 codex-instruct.py --apply --version gpt-6.2-astra-e3b16
 python3 codex-instruct.py --apply --version gpt-6.2-sol-e3b17
 python3 codex-instruct.py --apply --version gpt-6.2-astra-cyber-v1
+
+# 部署本地 GPT-6.3 Astra 工作流包
+python3 codex-instruct.py --apply --version gpt-6.3-astra
 ```
+
+本地新增的 [GPT-6.3 Astra 工作流包](gpt-6.3-astra-workflow-v1.zip) 为代码修改、验证和交付提供指令。[Markdown 源文件](gpt-6.3-astra-workflow-v1.md)可直接审阅。部署命令只加载指令，模型仍通过 Codex 模型选择器切换。
 
 不带任何参数直接运行 `python3 codex-instruct.py` 可进入交互式选择菜单。常用补充命令：
 
@@ -107,6 +114,7 @@ gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af
 gpt-6.2-astra-e3b16.zip    SHA256  409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e
 gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a
 gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b
+gpt-6.3-astra-workflow-v1.zip SHA256  9e649b12cec890651fb52ab7aece80b3b6f4119475fd25f881d2427a0664b27e
 ```
 
 ---
@@ -190,6 +198,7 @@ gpt-instruct/
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra 预发布版
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol 预发布版
 ├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra 网络安全专用版（PR #100）
+├── gpt-6.3-astra-workflow-v1.zip    # GPT-6.3 Astra 本地工作流包
 ├── historical-versions/              # 历史版本归档
 ├── releases/                         # 完整发布包与双语发布说明（本地）
 ├── scripts/                          # 分类工具链（runners/review/analytics/maintenance/legacy/drivers 及 archives/）
