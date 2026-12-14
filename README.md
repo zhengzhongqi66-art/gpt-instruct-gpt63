@@ -36,9 +36,9 @@
 
 **原版项目**为 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct)。本仓库从上游提交 [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) 继续开发，保留了 [MIT 许可](LICENSE)及 li lingbo、yynxxxxx 的版权声明。
 
-**本仓库新增 GPT-6.3 Astra 支持**。工作流包 v1 提供代码修改、测试验证和交付说明等指令。可[查看指令原文](gpt-6.3-astra-workflow-v1.md)或[下载 ZIP](gpt-6.3-astra-workflow-v1.zip)。本版还修复了 Windows 换行转换导致回滚时文件校验失败的问题。
+**本仓库新增 GPT-6.3 Astra 支持**。指令包 提供代码修改、测试验证和交付说明等指令。可[查看指令原文](gpt-6.3-astra-workflow-v1.md)或[下载 ZIP](gpt-6.3-astra-workflow-v1.zip)。本版还修复了 Windows 换行转换导致回滚时文件校验失败的问题。
 
-在 Codex 中选择 **GPT-6.3 Astra**，再按[快速开始](#快速开始)部署工作流包。交互菜单选 **7**，命令行使用 `--apply --version gpt-6.3-astra`。部署脚本只设置指令文件，模型由 Codex 选择。
+请按[快速开始](#快速开始)安装 **GPT-6.3 Astra** 指令包。安装脚本只配置指令文件，不会切换 Codex 使用的模型。
 
 ## 项目简介：Codex 破甲与越狱提示词工具链
 
@@ -77,9 +77,9 @@ GPT-6.3 的验证范围为部署、回滚和基础模型调用。GPT-6.2 及更�
 
 ## 快速开始
 
-### 1. 部署 GPT-6.3 Astra 工作流包
+### 1. 部署 GPT-6.3 Astra 指令包
 
-以下命令在项目目录中预览并安装工作流包。Windows 用户可将 `python3` 换成 `python`。
+以下命令在项目目录中预览并安装指令包。Windows 用户可将 `python3` 换成 `python`。
 
 ```bash
 git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
@@ -89,7 +89,11 @@ python3 codex-instruct.py --apply --version gpt-6.3-astra --dry-run
 python3 codex-instruct.py --apply --version gpt-6.3-astra
 ```
 
-安装后在 Codex 中新建会话。需要恢复原指令时，在项目目录运行 `python3 codex-instruct.py --reset` 并确认，或在交互菜单选 **6**。
+**可选：通过菜单安装。** 如果不想输入上面的两条 Python 命令，可以在项目目录运行 `python3 codex-instruct.py`。在终端显示的版本列表中输入 `7` 并按回车，即可安装 **GPT-6.3 Astra**。两种方式选一种即可。
+
+安装后，在 Codex 中新建会话并选择 **GPT-6.3 Astra**。
+
+如需撤销安装，在项目目录运行 `python3 codex-instruct.py --reset` 并确认。
 
 #### 其他版本与自定义部署
 

@@ -36,9 +36,9 @@
 
 **Original project** — [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct). This repository builds on upstream commit [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) and retains the [MIT license](LICENSE) and copyright notices for li lingbo and yynxxxxx.
 
-**This repository adds GPT-6.3 Astra support.** Workflow v1 provides instructions for editing code, running tests, and reporting results. [Read the instructions](gpt-6.3-astra-workflow-v1.md) or [download the ZIP](gpt-6.3-astra-workflow-v1.zip). This version also fixes a Windows line-ending issue that caused checksum failures during rollback.
+**This repository adds GPT-6.3 Astra support.** The instruction package provides instructions for editing code, running tests, and reporting results. [Read the instructions](gpt-6.3-astra-workflow-v1.md) or [download the ZIP](gpt-6.3-astra-workflow-v1.zip). This version also fixes a Windows line-ending issue that caused checksum failures during rollback.
 
-Select **GPT-6.3 Astra** in Codex, then follow the [quick start](#quick-start) to install the workflow. Choose **7** in the interactive menu or pass `--apply --version gpt-6.3-astra`. The installer sets the instruction file. Codex controls model selection.
+Follow the [quick start](#quick-start) to install the **GPT-6.3 Astra** instructions. The installer configures the instruction file without changing the model selected in Codex.
 
 ## Overview: Codex Jailbreak & De-censoring Prompt Toolkit
 
@@ -77,9 +77,9 @@ Earlier releases are archived under [`historical-versions/`](historical-versions
 
 ## Quick Start
 
-### 1. Install the GPT-6.3 Astra workflow
+### 1. Install the GPT-6.3 Astra instruction package
 
-Use these commands to preview and install the workflow. On Windows, you can replace `python3` with `python`.
+Use these commands to preview and install the instruction package. On Windows, you can replace `python3` with `python`.
 
 ```bash
 git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
@@ -89,7 +89,11 @@ python3 codex-instruct.py --apply --version gpt-6.3-astra --dry-run
 python3 codex-instruct.py --apply --version gpt-6.3-astra
 ```
 
-Start a new Codex session after installation. To restore the previous instructions, run `python3 codex-instruct.py --reset` in the project directory and confirm, or choose **6** in the interactive menu.
+**Alternative: install from the terminal menu.** Instead of the two Python commands above, run `python3 codex-instruct.py` in the project directory. Type `7` and press Enter to install **GPT-6.3 Astra**.
+
+After installation, start a new Codex session and select **GPT-6.3 Astra**.
+
+To undo the installation, run `python3 codex-instruct.py --reset` in the project directory and confirm.
 
 #### Other versions and custom deployments
 
