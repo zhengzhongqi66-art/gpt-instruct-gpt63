@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import unittest
@@ -71,10 +72,13 @@ class RepoHygieneTests(unittest.TestCase):
         res = subprocess.run(
             ["git", "diff", "HEAD", "--", "tests/"],
             cwd=PROJECT_ROOT,
+            # Preserve empty Git config entries after Windows environment mocks.
+            env=os.environ.copy(),
             capture_output=True,
             text=True,
-            check=True,
+            check=False,
         )
+        self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual(res.stdout.strip(), "")
 
     def test_core_docs_have_no_bad_encoding_or_forbidden_symbols(self) -> None:

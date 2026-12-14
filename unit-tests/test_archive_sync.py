@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import tempfile
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -91,12 +93,19 @@ class ArchiveSyncTests(unittest.TestCase):
             archive = root / "source.zip"
             source.write_text("stable release bytes\n", encoding="utf-8")
 
-            sync_archives.write_single_file_archive(source, archive, source.name)
-            self.assertEqual(archive.stat().st_mode & 0o777, 0o644)
+            # Windows exposes writability, not independent user/group/other bits.
+            with patch.object(os, "chmod", wraps=os.chmod) as chmod:
+                sync_archives.write_single_file_archive(source, archive, source.name)
+                self.assertEqual(chmod.call_args.args[1], 0o644)
+                default_mode = 0o666 if os.name == "nt" else 0o644
+                self.assertEqual(archive.stat().st_mode & 0o777, default_mode)
 
-            archive.chmod(0o600)
-            sync_archives.write_single_file_archive(source, archive, source.name)
-            self.assertEqual(archive.stat().st_mode & 0o777, 0o600)
+                archive.chmod(0o600)
+                expected = archive.stat().st_mode & 0o777
+                chmod.reset_mock()
+                sync_archives.write_single_file_archive(source, archive, source.name)
+                self.assertEqual(chmod.call_args.args[1], expected)
+                self.assertEqual(archive.stat().st_mode & 0o777, expected)
 
 
 if __name__ == "__main__":

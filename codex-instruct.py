@@ -53,8 +53,8 @@ PROMPT_VERSIONS: dict[str, tuple[Path, str]] = {
         "gpt-6.2-astra-cyber-v1.md",
     ),
     "gpt-6.3-astra": (
-        PROJECT_ROOT / "gpt-6.3-astra-workflow-v1.zip",
-        "gpt-6.3-astra-workflow-v1.md",
+        PROJECT_ROOT / "gpt-6.3-astra-v1-rc1.zip",
+        "gpt-6.3-astra-v1-rc1.md",
     ),
 }
 DEFAULT_PROMPT_ARCHIVE, DEFAULT_PROMPT_MD_FILENAME = PROMPT_VERSIONS[
@@ -133,7 +133,7 @@ def intro_text() -> str:
 {zh_title}
 
 gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6-astra-v2-rc1、gpt-6.1-sol-v1-rc2、gpt-6.2-astra-e3b16 与 gpt-6.2-sol-e3b17 是可选预发布版。
-gpt-6.3-astra 提供本地编写的工作流指令包。
+gpt-6.3-astra 提供本地编写的指令包。
 
 部署后会将所选 ZIP 内提示词复制到 CODEX_HOME，在 config.toml 中写入 model_instructions_file 项，并创建操作前快照。卸载时只恢复这一项，不会覆盖 CCSwitch 管理的 provider、模型或认证配置。自定义文件仍可通过 --file 显式部署。
 
@@ -141,7 +141,7 @@ gpt-6.3-astra 提供本地编写的工作流指令包。
 {en_title}
 
 gpt-5.6-sol-v45 is the current {en_default}; gpt-6-astra-v2-rc1, gpt-6.1-sol-v1-rc2, gpt-6.2-astra-e3b16, and gpt-6.2-sol-e3b17 are optional prereleases.
-A locally authored workflow package is available for gpt-6.3-astra.
+A locally authored release candidate is available for gpt-6.3-astra.
 
 Deployment copies the selected ZIP prompt to CODEX_HOME, writes the model_instructions_file entry to config.toml, and creates a pre-operation snapshot. Uninstall restores only that entry and never replaces provider, model, or authentication settings managed by CCSwitch. A custom file can still be deployed explicitly with --file.
 """
@@ -158,7 +158,7 @@ def menu_text() -> str:
 4. gpt-6.2-astra-e3b16 → gpt-6.2-astra-e3b16 （prerelease）
 5. gpt-6.2-sol-e3b17 → gpt-6.2-sol-e3b17 （prerelease）
 6. 去除提示词并恢复原配置项 / Remove managed instructions
-7. gpt-6.3-astra → gpt-6.3-astra-workflow-v1 （本地工作流 / Local workflow）
+7. gpt-6.3-astra → gpt-6.3-astra-v1-rc1 （本地候选版 / Local RC）
 q. 退出而不执行任何操作 / Quit without modification
 """
 
@@ -308,8 +308,8 @@ def atomic_write_text(path: Path, text: str, *, follow_symlink: bool = False) ->
     )
     temporary_path = Path(temporary_name)
     try:
-        # Keep Markdown bytes consistent with prompt_sha256 on Windows.
-        newline = "" if path.suffix.lower() == ".md" else None
+        # Preserve prompt hashes and exact TOML snapshot line endings on Windows.
+        newline = "" if path.suffix.lower() in {".md", ".toml"} else None
         with os.fdopen(descriptor, "w", encoding="utf-8", newline=newline) as handle:
             handle.write(text)
             handle.flush()
@@ -392,7 +392,7 @@ def prepare_deployment_state(
     state = read_state(config_path)
     if state is None:
         current_line = top_level_model_instructions_line(
-            config_path.read_text(encoding="utf-8") if config_path.exists() else ""
+            config_path.read_bytes().decode("utf-8") if config_path.exists() else ""
         )
         if line_references_managed_prompt(
             current_line,
@@ -422,7 +422,7 @@ def prepare_deployment_state(
 
 
 def set_model_instructions(config_path: Path, md_filename: str) -> bool:
-    text = config_path.read_text(encoding="utf-8") if config_path.exists() else ""
+    text = config_path.read_bytes().decode("utf-8") if config_path.exists() else ""
     target = f'model_instructions_file = "./{md_filename}"'
     new_text = replace_top_level_model_instructions(text, target)
     if new_text != text:
@@ -447,7 +447,7 @@ def restore_managed_model_instructions(
         if isinstance(stored_prompts, dict):
             managed_filenames.update(stored_prompts)
 
-    text = config_path.read_text(encoding="utf-8")
+    text = config_path.read_bytes().decode("utf-8")
     current_line = top_level_model_instructions_line(text)
     if not line_references_managed_prompt(current_line, managed_filenames):
         return False, "not-managed"
@@ -574,7 +574,7 @@ def deploy_prompt(
         state = read_state(config_path)
         tracked_prompts = state.get("managed_prompts", {}) if state else {}
         current_line = top_level_model_instructions_line(
-            config_path.read_text(encoding="utf-8")
+            config_path.read_bytes().decode("utf-8")
         )
         legacy_owned = state is None and line_references_managed_prompt(
             current_line,
@@ -686,7 +686,7 @@ def restore_config_snapshot(args: argparse.Namespace, snapshot: Path) -> int:
         return 2
 
     try:
-        snapshot_text = snapshot.read_text(encoding="utf-8")
+        snapshot_text = snapshot.read_bytes().decode("utf-8")
     except (OSError, UnicodeError) as exc:
         print(f"[错误] 无法读取快照 / Failed to read snapshot: {exc}", file=sys.stderr)
         return 2

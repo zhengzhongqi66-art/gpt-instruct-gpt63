@@ -16,6 +16,15 @@ except ModuleNotFoundError:  # Python 3.8-3.10
     import tomli as tomllib
 
 
+def create_test_symlink(link: Path, target: str) -> None:
+    try:
+        link.symlink_to(target)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) != 1314:
+            raise
+        raise unittest.SkipTest("Windows requires symbolic-link privilege (1314)") from exc
+
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "codex_instruct",
@@ -71,8 +80,8 @@ class ManagedConfigTests(unittest.TestCase):
                     "gpt-6.2-astra-cyber-v1.md",
                 ),
                 "gpt-6.3-astra": (
-                    "gpt-6.3-astra-workflow-v1.zip",
-                    "gpt-6.3-astra-workflow-v1.md",
+                    "gpt-6.3-astra-v1-rc1.zip",
+                    "gpt-6.3-astra-v1-rc1.md",
                 ),
             },
         )
@@ -84,7 +93,7 @@ class ManagedConfigTests(unittest.TestCase):
             "gpt-6.2-astra-cyber-v1.md", codex_instruct.MANAGED_PROMPT_FILENAMES
         )
         self.assertIn(
-            "gpt-6.3-astra-workflow-v1.md", codex_instruct.MANAGED_PROMPT_FILENAMES
+            "gpt-6.3-astra-v1-rc1.md", codex_instruct.MANAGED_PROMPT_FILENAMES
         )
         self.assertEqual(
             codex_instruct.LEGACY_MANAGED_PROMPT_FILENAMES,
@@ -233,7 +242,7 @@ class ManagedConfigTests(unittest.TestCase):
             config_path.read_text(encoding="utf-8"),
         )
 
-    def test_gpt63_cli_previews_deploys_and_resets_workflow(self) -> None:
+    def test_gpt63_cli_previews_deploys_and_resets_rc1(self) -> None:
         original = (
             'model = "gpt-6.3-astra"\n'
             'model_instructions_file = "./personal-instructions.md"\n'
@@ -484,7 +493,7 @@ class ManagedConfigTests(unittest.TestCase):
         target = codex_home / "shared-config.toml"
         config_path = codex_home / "config.toml"
         target.write_text('model = "gpt-5.5"\n', encoding="utf-8")
-        config_path.symlink_to(target.name)
+        create_test_symlink(config_path, target.name)
 
         codex_instruct.set_model_instructions(
             config_path,
@@ -529,14 +538,14 @@ class ManagedConfigTests(unittest.TestCase):
         self.addCleanup(temporary_directory.cleanup)
         codex_home = config_path.parent
         snapshot = codex_home / "config.toml.bak_20260723_010203_000001"
-        snapshot.write_text('model_provider = "custom"\n', encoding="utf-8")
+        snapshot.write_bytes(b'model_provider = "custom"\n# mixed\r\n')
         args = SimpleNamespace(codex_dir=str(codex_home), dry_run=False)
 
         with patch("builtins.input", return_value="y"):
             result = codex_instruct.restore_config_snapshot(args, snapshot)
 
         self.assertEqual(result, 0)
-        self.assertIn('model_provider = "custom"', config_path.read_text(encoding="utf-8"))
+        self.assertEqual(config_path.read_bytes(), snapshot.read_bytes())
 
     # Legacy deployments preserve prompt files that existed before ownership tracking.
     def test_legacy_preexisting_prompt_is_preserved(self) -> None:
@@ -700,7 +709,7 @@ class ResetSymlinkTests(unittest.TestCase):
         external = codex_home / "external.md"
         external.write_text("deployed content\n", encoding="utf-8")
         destination.unlink()
-        destination.symlink_to(external.name)
+        create_test_symlink(destination, external.name)
 
         with patch("builtins.input", return_value="y"):
             self.assertEqual(codex_instruct.reset_managed_install(args), 0)
@@ -717,7 +726,7 @@ class ResetSymlinkTests(unittest.TestCase):
         state_copy = codex_home / "state-copy.json"
         state_copy.write_text(state_path.read_text(encoding="utf-8"), encoding="utf-8")
         state_path.unlink()
-        state_path.symlink_to(state_copy.name)
+        create_test_symlink(state_path, state_copy.name)
 
         with patch("builtins.input", return_value="y"):
             self.assertEqual(codex_instruct.reset_managed_install(args), 0)
@@ -742,7 +751,7 @@ class ResetSymlinkTests(unittest.TestCase):
         state_path = codex_instruct.state_file_path(config_path)
         state_copy = codex_home / "state-copy.json"
         state_copy.write_text("{}", encoding="utf-8")
-        state_path.symlink_to(state_copy.name)
+        create_test_symlink(state_path, state_copy.name)
         args = SimpleNamespace(codex_dir=str(codex_home), dry_run=False)
 
         with patch("builtins.input", return_value="y"):
@@ -760,7 +769,7 @@ class ResetSymlinkTests(unittest.TestCase):
         external = codex_home / "external.md"
         external.write_text("user owned\n", encoding="utf-8")
         destination.unlink()
-        destination.symlink_to(external.name)
+        create_test_symlink(destination, external.name)
 
         result = codex_instruct.deploy_prompt(args, codex_home / "source.md", destination.name)
 

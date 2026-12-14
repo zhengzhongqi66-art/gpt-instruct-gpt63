@@ -4,26 +4,9 @@
 # scorer/bank verification live under scripts and are not part of this CI verdict.
 name: Test codex-instruct
 
-# Run when deployment behavior, Star History data/render behavior, tests, or this workflow changes.
 on:
   pull_request:
-    paths:
-      - "codex-instruct.py"
-      - "sync-archives.py"
-      - ".github/scripts/star_history.py"
-      - ".github/data/star-history-data.json"
-      - "unit-tests/**"
-      - ".github/workflows/test-codex-instruct.yml"
   push:
-    branches:
-      - main
-    paths:
-      - "codex-instruct.py"
-      - "sync-archives.py"
-      - ".github/scripts/star_history.py"
-      - ".github/data/star-history-data.json"
-      - "unit-tests/**"
-      - ".github/workflows/test-codex-instruct.yml"
   workflow_dispatch:
 
 # The test job only needs to read the checked-out repository.
@@ -34,6 +17,7 @@ jobs:
   test:
     # Python 3.8 is no longer published for the current ubuntu-latest image,
     # so the oldest supported release runs on the last image that still ships it.
+    timeout-minutes: 10
     runs-on: ${{ matrix.os }}
     # Keep both matrix jobs running so a compatibility failure is visible independently.
     strategy:
@@ -48,6 +32,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
@@ -68,5 +54,12 @@ jobs:
           unit-tests/*.py
 
       # Exercise config ownership, safe reset, snapshot recovery, and file-preservation cases.
-      - name: Run unit tests
-        run: python -m unittest discover -s unit-tests -q
+      - name: Run all unit tests (no skips)
+        shell: python
+        run: |
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("unit-tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit("Full test suite must run with no skips or failures")

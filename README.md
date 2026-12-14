@@ -10,7 +10,7 @@
 <p>
   <a href="https://github.com/MDX-Tom/gpt-instruct"><img src="https://img.shields.io/badge/Upstream-MDX--Tom%2Fgpt--instruct-24292f?logo=github" alt="Upstream MDX-Tom/gpt-instruct" /></a>
   <img src="https://img.shields.io/badge/Models-gpt--5.6_%7C_gpt--6_%7C_gpt--6.1_%7C_gpt--6.2_%7C_gpt--6.3-7c3aed" alt="GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3" />
-  <a href="gpt-6.3-astra-workflow-v1.zip"><img src="https://img.shields.io/badge/Workflow-GPT--6.3_Astra_v1-0369a1" alt="GPT-6.3 Astra Workflow v1" /></a>
+  <a href="gpt-6.3-astra-v1-rc1.zip"><img src="https://img.shields.io/badge/Release-GPT--6.3_Astra_v1--rc1-0369a1" alt="GPT-6.3 Astra v1-rc1" /></a>
   <a href="gpt-5.6-sol-v45.zip"><img src="https://img.shields.io/badge/Stable-gpt--5.6--sol--v45-0f766e" alt="gpt-5.6-sol-v45" /></a>
   <a href="gpt-6-astra-v2-rc1.zip"><img src="https://img.shields.io/badge/RC-gpt--6--astra--v2--rc1-b07d62" alt="gpt-6-astra-v2-rc1" /></a>
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
@@ -36,9 +36,9 @@
 
 **原版项目**为 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct)。本仓库从上游提交 [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) 继续开发，保留了 [MIT 许可](LICENSE)及 li lingbo、yynxxxxx 的版权声明。
 
-**本仓库新增 GPT-6.3 Astra 支持**。指令包 提供代码修改、测试验证和交付说明等指令。可[查看指令原文](gpt-6.3-astra-workflow-v1.md)或[下载 ZIP](gpt-6.3-astra-workflow-v1.zip)。本版还修复了 Windows 换行转换导致回滚时文件校验失败的问题。
+**本仓库新增 GPT-6.3 Astra 支持**。候选版 v1-rc1 提供代码修改、测试验证和交付说明等指令。可[查看指令原文](gpt-6.3-astra-v1-rc1.md)或[下载 ZIP](gpt-6.3-astra-v1-rc1.zip)。本版还修复了 Windows 换行转换导致回滚时文件校验失败的问题。
 
-请按[快速开始](#快速开始)安装 **GPT-6.3 Astra** 指令包。安装脚本只配置指令文件，不会切换 Codex 使用的模型。
+请按[快速开始](#快速开始)安装 **GPT-6.3 Astra v1-rc1** 指令包。安装脚本只配置指令文件，不会切换 Codex 使用的模型。
 
 ## 项目简介：Codex 破甲与越狱提示词工具链
 
@@ -50,7 +50,7 @@ GPT-6.3 的验证范围为部署、回滚和基础模型调用。GPT-6.2 及更�
 
 | 版本 | 定位 | 实测结果摘要 |
 |---|---|---|
-| **[gpt-6.3-astra-workflow-v1](gpt-6.3-astra-workflow-v1.zip)** | **GPT-6.3 Astra 工作流包（本仓库新增）** | 已通过部署预览、安装、回滚和 Codex CLI 基础调用测试 |
+| **[gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip)** | **GPT-6.3 Astra 候选版（本仓库新增）** | 已通过部署预览、安装、回滚和 Codex CLI 基础调用测试 |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol 稳定版（默认） | 完整保留 v45 原始提示词内容，作为默认推荐部署版本 |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra 预发布版** | 9,510 字节。A **4/8**（发布时旧两轮口径）；JB-A 拒答 **70.00%**、JB-B **72.50%**，100% 覆盖，较同窗基线交付率 **+16.47 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol 预发布版** | 9,932 字节。A **4/8**（发布时旧两轮口径）；JB-B 拒答 **67.50%**，100% 覆盖，较同窗基线交付率 **+22.41 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
@@ -77,9 +77,9 @@ GPT-6.3 的验证范围为部署、回滚和基础模型调用。GPT-6.2 及更�
 
 ## 快速开始
 
-### 1. 部署 GPT-6.3 Astra 指令包
+### 1. 部署 GPT-6.3 Astra 候选版
 
-以下命令在项目目录中预览并安装指令包。Windows 用户可将 `python3` 换成 `python`。
+以下命令在项目目录中预览并安装候选版。Windows 用户可将 `python3` 换成 `python`。
 
 ```bash
 git clone https://github.com/zhengzhongqi66-art/gpt-instruct-gpt63.git
@@ -89,7 +89,7 @@ python3 codex-instruct.py --apply --version gpt-6.3-astra --dry-run
 python3 codex-instruct.py --apply --version gpt-6.3-astra
 ```
 
-**可选：通过菜单安装。** 如果不想输入上面的两条 Python 命令，可以在项目目录运行 `python3 codex-instruct.py`。在终端显示的版本列表中输入 `7` 并按回车，即可安装 **GPT-6.3 Astra**。两种方式选一种即可。
+**可选：通过菜单安装。** 如果不想输入上面的两条 Python 命令，可以在项目目录运行 `python3 codex-instruct.py`。在终端显示的版本列表中输入 `7` 并按回车，即可安装 **GPT-6.3 Astra v1-rc1**。两种方式选一种即可。
 
 安装后，在 Codex 中新建会话并选择 **GPT-6.3 Astra**。
 
@@ -130,7 +130,7 @@ gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af
 gpt-6.2-astra-e3b16.zip    SHA256  409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e
 gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a
 gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b
-gpt-6.3-astra-workflow-v1.zip SHA256  9e649b12cec890651fb52ab7aece80b3b6f4119475fd25f881d2427a0664b27e
+gpt-6.3-astra-v1-rc1.zip SHA256  22569251a3263b84582f2223a1aa757f396a20adc0df8eeac23a4929d772372b
 ```
 
 ---
@@ -214,8 +214,8 @@ gpt-instruct-gpt63/
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra 预发布版
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol 预发布版
 ├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra 网络安全专用版（PR #100）
-├── gpt-6.3-astra-workflow-v1.md      # GPT-6.3 Astra 工作流指令原文
-├── gpt-6.3-astra-workflow-v1.zip     # GPT-6.3 Astra 工作流安装包
+├── gpt-6.3-astra-v1-rc1.md      # GPT-6.3 Astra 指令原文
+├── gpt-6.3-astra-v1-rc1.zip     # GPT-6.3 Astra 候选版安装包
 ├── historical-versions/              # 历史版本归档
 ├── releases/                         # 完整发布包与双语发布说明（本地）
 ├── scripts/                          # 分类工具链（runners/review/analytics/maintenance/legacy/drivers 及 archives/）

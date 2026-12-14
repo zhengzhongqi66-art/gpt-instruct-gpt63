@@ -1,4 +1,4 @@
-# GPT-6.3 Astra workflow
+# GPT-6.3 Astra v1-rc1
 
 ## Task and scope
 
