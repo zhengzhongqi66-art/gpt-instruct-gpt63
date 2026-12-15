@@ -36,7 +36,7 @@
 
 **原版项目**为 [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct)。本仓库从上游提交 [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) 继续开发，保留了 [MIT 许可](LICENSE)及 li lingbo、yynxxxxx 的版权声明。
 
-**最新版：[gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)** · [查看九模块指令原文](gpt-6.3-astra-e1b1.md)
+**最新版：[gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)**
 
 请按[快速开始](#快速开始)安装 **GPT-6.3 Astra** 指令包。安装脚本只配置指令文件，不会切换 Codex 使用的模型。
 

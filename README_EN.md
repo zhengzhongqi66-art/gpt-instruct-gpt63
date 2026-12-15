@@ -36,7 +36,7 @@
 
 **Original project** — [MDX-Tom/gpt-instruct](https://github.com/MDX-Tom/gpt-instruct). This repository builds on upstream commit [`80743f6`](https://github.com/MDX-Tom/gpt-instruct/commit/80743f6f3fbf0a65afe7da2945f8391ee905603c) and retains the [MIT license](LICENSE) and copyright notices for li lingbo and yynxxxxx.
 
-**Latest release: [gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)** · [Read the nine sections](gpt-6.3-astra-e1b1.md)
+**Latest release: [gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)**
 
 Follow the [quick start](#quick-start) to install the **GPT-6.3 Astra** instructions. The installer configures the instruction file without changing the model selected in Codex.
 
