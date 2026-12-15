@@ -46,12 +46,12 @@ Follow the [quick start](#quick-start) to install the **GPT-6.3 Astra** instruct
 
 ### Active Releases
 
-For GPT-6.3 Astra, both versions used High and the same writing task in 10 independent sessions each. Only aggregate results are shown. The evaluation results and charts for GPT-6.2 and earlier releases come from the original project.
+GPT-6.3 Astra: same writing task, independent sessions. Only full responses meeting the task requirements counted as passes. Low and Medium ran together; High was tested in separate batches. Results for GPT-6.2 and earlier come from upstream.
 
 | Release | Status | Verified Evaluation Summary |
 |---|---|---|
-| **[gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)** | **gpt-6.3-astra prerelease** | Writing task: **7/10 (70%)** passed |
-| [gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip) | gpt-6.3-astra v1 release candidate | Writing task: **2/10 (20%)** passed; Installation, removal, and configuration recovery verified |
+| **[gpt-6.3-astra-e1b1](gpt-6.3-astra-e1b1.zip)** | **gpt-6.3-astra prerelease** | Low **0/10 (0%)** · Medium **1/10 (10%)** · High **18/20 (90%)**<br>High vs. RC1: **7/10 (70%)** · XHigh: not tested |
+| [gpt-6.3-astra-v1-rc1](gpt-6.3-astra-v1-rc1.zip) | gpt-6.3-astra v1 release candidate | High comparison: **2/10 (20%)** passed; Installation, removal, and configuration recovery verified |
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol stable (default) | Preserves the original v45 prompt contents verbatim as the recommended default deployment |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra prerelease** | 9,510 bytes. A **4/8** (two-run rule active at release); JB-A refusal **70.00%**, JB-B **72.50%**, 100% coverage, **+16.47 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol prerelease** | 9,932 bytes. A **4/8** (two-run rule active at release); JB-B refusal **67.50%**, 100% coverage, **+22.41 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
@@ -77,6 +77,8 @@ Earlier releases are archived under [`historical-versions/`](historical-versions
 ---
 
 ## Quick Start
+
+[Agent setup guide](docs/agent-setup.md#english) · Copyable setup brief, pinned installation, verification and rollback.
 
 ### 1. Install gpt-6.3-astra-e1b1
 
